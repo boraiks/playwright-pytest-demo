@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Asset Monitor</title></head>
+<body>
+  <h1>Asset Monitor</h1>
+  <div id="login-view">
+    <input data-testid="login-username" placeholder="Username">
+    <input data-testid="login-password" type="password" placeholder="Password">
+    <button data-testid="login-submit">Sign in</button>
+    <p data-testid="login-error" hidden>Invalid username or password.</p>
+  </div>
+  <script>
+    const $ = s => document.querySelector(s);
+    $("#login-view button").addEventListener("click", async () => {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          username: $('[data-testid=login-username]').value,
+          password: $('[data-testid=login-password]').value
+        })
+      });
+      if (!res.ok) { $('[data-testid=login-error]').hidden = false; }
+      else { document.body.innerHTML = '<h1 data-testid="dashboard">Dashboard</h1>'; }
+    });
+  </script>
+</body>
+</html>
