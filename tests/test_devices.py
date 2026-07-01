@@ -43,3 +43,13 @@ def test_invalid_login_shows_error(page: Page):
     page.get_by_test_id("login-password").fill("wrong")
     page.get_by_test_id("login-submit").click()
     expect(page.get_by_test_id("login-error")).to_be_visible()
+
+#AI TESTS
+
+def test_empty_credentials(page: Page):
+    page.goto("http://127.0.0.1:8000/")
+    page.get_by_test_id("login-username").fill("")
+    page.get_by_test_id("login-password").fill("")
+    page.get_by_test_id("login-submit").click()
+    expect(page.get_by_test_id("login-error")).to_be_visible()
+    expect(page.get_by_test_id("dashboard")).to_have_count(0)
